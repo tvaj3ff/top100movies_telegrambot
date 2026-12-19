@@ -38,7 +38,7 @@ class History(BaseModel):
         return "{id}.{created_at} -- {message}".format(
             id=self.history_id,
             created_at=self.created_at,
-            message=self.message,
+            message=escape(self.message),
         )
 
 
