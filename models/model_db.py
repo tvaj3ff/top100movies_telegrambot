@@ -10,7 +10,7 @@ from peewee import (
 )
 
 from config_data.config import DATE_FORMAT, DB_PATH
-
+from html import escape
 
 db = SqliteDatabase(DB_PATH)
 
