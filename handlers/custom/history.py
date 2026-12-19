@@ -4,7 +4,7 @@ from config_data.config import DATE
 from loader import bot
 from telebot.types import Message
 from models.model_db import History, User
-
+from html import escape
 
 @bot.message_handler(commands=["history"])
 def bot_start(message: Message):
@@ -31,4 +31,8 @@ def bot_start(message: Message):
         bot.send_message(message.from_user.id, "У вас ещё нет истории")
         return
     text = 'Ваша история:\n'
-    bot.send_message(message.chat.id, text + '\n'.join(result), parse_mode='html')
+    bot.send_message(
+                    message.chat.id,
+                    text + '\n'.join(escape(line) for line in result),
+                    parse_mode='html'
+    )
